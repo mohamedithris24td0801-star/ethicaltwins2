@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethical Twins - Healthcare AI Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-user-md"></i> Ethical Twins</h1>
+                <p>AI-Powered Synthetic Patient Generation for Healthcare Research</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Patient Input Form -->
+            <section class="input-section">
+                <div class="card">
+                    <h2><i class="fas fa-user-plus"></i> Patient Demographics</h2>
+                    <form id="patientForm" class="patient-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Patient Name</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="age">Age</label>
+                                <input type="number" id="age" name="age" min="1" max="120" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="height">Height (cm)</label>
+                                <input type="number" id="height" name="height" min="50" max="250" step="0.1" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="weight">Weight (kg)</label>
+                                <input type="number" id="weight" name="weight" min="20" max="300" step="0.1" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="bloodGroup">Blood Group</label>
+                                <select id="bloodGroup" name="blood_group" required>
+                                    <option value="">Select Blood Group</option>
+                                    <option value="A+">A+</option>
+                                    <option value="A-">A-</option>
+                                    <option value="B+">B+</option>
+                                    <option value="B-">B-</option>
+                                    <option value="AB+">AB+</option>
+                                    <option value="AB-">AB-</option>
+                                    <option value="O+">O+</option>
+                                    <option value="O-">O-</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="country">Country/Ethnicity</label>
+                                <input type="text" id="country" name="country" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="medicineName">Medicine Name</label>
+                            <input type="text" id="medicineName" name="medicine_name" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-magic"></i> Generate Synthetic Twins
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Generated Twins Display -->
+            <section class="twins-section" id="twinsSection" style="display: none;">
+                <div class="card">
+                    <h2><i class="fas fa-users"></i> Generated Synthetic Twins</h2>
+                    <div class="twins-controls">
+                        <div class="filter-group">
+                            <label for="ethnicityFilter">Filter by Ethnicity:</label>
+                            <select id="ethnicityFilter">
+                                <option value="">All Ethnicities</option>
+                            </select>
+                        </div>
+                        <button id="runTrialBtn" class="btn btn-secondary">
+                            <i class="fas fa-flask"></i> Run Drug Trial
+                        </button>
+                    </div>
+                    <div class="twins-table-container">
+                        <table id="twinsTable" class="twins-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Age</th>
+                                    <th>Height (cm)</th>
+                                    <th>Weight (kg)</th>
+                                    <th>BMI</th>
+                                    <th>Blood Group</th>
+                                    <th>Ethnicity</th>
+                                    <th>Match Accuracy</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Drug Trial Results -->
+            <section class="trial-section" id="trialSection" style="display: none;">
+                <div class="card">
+                    <h2><i class="fas fa-chart-line"></i> Drug Trial Results</h2>
+                    <div id="trialResults"></div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+            <div class="loading-content">
+                <div class="spinner"></div>
+                <p>Processing...</p>
+            </div>
+        </div>
+
+        <!-- Twin Details Modal -->
+        <div id="twinModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>Twin Details</h3>
+                <div id="twinDetails"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
